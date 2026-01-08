@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .qr-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .qr-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            font-family: monospace;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        canvas {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>QR Code Generator</h1>
+        <p>Generate sample QR codes for testing the order form app</p>
+
+        <div>
+            <h3>Sample JSON Data</h3>
+            <textarea
+                id="json-data">{"item": "Silk Saree", "color": "Blood Red", "design": "Paisley", "price": 5000, "sku": "SR001"}</textarea>
+            <button onclick="generateQr()">Generate QR Code</button>
+        </div>
+
+        <div class="qr-container" id="qr-codes">
+            <!-- Generated QR codes will appear here -->
+        </div>
+
+        <div>
+            <h3>Multiple Sample QR Codes</h3>
+            <button onclick="generateSampleQrs()">Generate Sample Set</button>
+        </div>
+    </div>
+
+    <script>
+        function generateQr() {
+            const jsonData = document.getElementById('json-data').value.trim();
+            if (!jsonData) return;
+
+            try {
+                JSON.parse(jsonData); // Validate JSON
+
+                const container = document.createElement('div');
+                container.className = 'qr-card';
+
+                const canvas = document.createElement('canvas');
+                container.appendChild(canvas);
+
+                const text = document.createElement('p');
+                text.textContent = jsonData.length > 50 ? jsonData.substring(0, 50) + '...' : jsonData;
+                container.appendChild(text);
+
+                QRCode.toCanvas(canvas, jsonData, { width: 200 }, (error) => {
+                    if (error) {
+                        console.error(error);
+                        alert('Error generating QR code');
+                        return;
+                    }
+
+                    document.getElementById('qr-codes').appendChild(container);
+                });
+            } catch (e) {
+                alert('Invalid JSON data');
+            }
+        }
+
+        function generateSampleQrs() {
+            const sampleData = [
+                '{"item": "Silk Saree", "color": "Blood Red", "design": "Paisley", "price": 5000, "sku": "SR001"}',
+                '{"item": "Cotton Saree", "color": "Sky Blue", "design": "Floral", "price": 2500, "sku": "CS202"}',
+                '{"item": "Banarasi Saree", "color": "Gold", "design": "Traditional", "price": 7500, "sku": "BS303"}',
+                '{"item": "Chiffon Saree", "color": "Black", "design": "Geometric", "price": 3500, "sku": "CH404"}',
+                '{"item": "Linen Saree", "color": "Beige", "design": "Minimalist", "price": 3000, "sku": "LN505"}'
+            ];
+
+            document.getElementById('qr-codes').innerHTML = '';
+            sampleData.forEach(data => {
+                document.getElementById('json-data').value = data;
+                generateQr();
+            });
+        }
+    </script>
+</body>
+
+</html>

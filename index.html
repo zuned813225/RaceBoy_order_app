@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Order Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- jsQR library for QR scanning -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <!-- jsPDF library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>QR Order Form</h1>
+
+        <!-- QR Scanner Section -->
+        <div class="section">
+            <h2>Scan Product QR Code</h2>
+            <div class="camera-container">
+                <video id="qr-video" playsinline></video>
+                <canvas id="qr-canvas" hidden></canvas>
+            </div>
+            <button id="scan-btn" class="btn"><i class="fas fa-camera"></i> Start Scanning</button>
+            <button id="stop-scan-btn" class="btn" disabled><i class="fas fa-stop"></i> Stop Scanning</button>
+        </div>
+
+        <!-- Scanned Items Section -->
+        <div class="section">
+            <h2>Scanned Items</h2>
+            <div id="scanned-items" class="items-container">
+                <!-- Scanned items will appear here -->
+                <p class="empty-message">No items scanned yet</p>
+            </div>
+            <div id="total-display" class="total-container">
+                <strong>Total: ₹0</strong>
+            </div>
+        </div>
+
+        <!-- Customer Details Section -->
+        <div class="section">
+            <h2>Customer Details</h2>
+            <div class="form-group">
+                <label for="customer-name">Name:</label>
+                <input type="text" id="customer-name" placeholder="Enter customer name">
+            </div>
+            <div class="form-group">
+                <label for="customer-phone">Phone:</label>
+                <input type="tel" id="customer-phone" placeholder="Enter phone number">
+            </div>
+        </div>
+
+        <!-- Actions Section -->
+        <div class="section actions">
+            <button id="generate-pdf-btn" class="btn primary" disabled><i class="fas fa-file-pdf"></i> Generate
+                PDF</button>
+            <button id="share-whatsapp-btn" class="btn whatsapp" disabled><i class="fab fa-whatsapp"></i> Share via
+                WhatsApp</button>
+            <button id="clear-all-btn" class="btn danger"><i class="fas fa-trash"></i> Clear All</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
